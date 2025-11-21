@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HerSafe - Women Safety Web App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff7eb3, #ff758c, #ffb199);
+            color: #fff;
+        }
+
+        header {
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;			/*  to create space between head line and the text but in same lline */
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        header h1 {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        nav a {							/* defines a set of navagation links */
+            margin: 0 15px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            
+        }
+	nav a:hover {
+    	color: red;   /* change color on hover */
+ 	 }
+        
+
+        .hero {
+            width: 100%;
+            padding: 120px 50px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 50px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: auto;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: #fff;
+            color: #ff4f7b;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+	 
+       .features {
+            padding: 70px 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 25px;				/* use to create a space between text and border of the box  */		
+            border-radius: 20px;			/* use to create rounded corners */
+            backdrop-filter: blur(10px);		/* bluring the box to see bg color */
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);		/*  moves the element 10px along the negative y-axis, and 0px along the x-axis */
+        }
+
+        .feature-box h3 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background: rgba(255,255,255,0.1);
+        }
+	/* Emergency Button */
+        .sos-btn {
+            margin-top: 40px;
+            background: white;
+            color: #ff7eb3;
+            padding: 15px 40px;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+	function sendSOS() {
+        alert("🚨 SOS ALERT SENT!\nYour location is being shared with your trusted contacts.");
+        }
+	
+	
+    </style>
+
+</head>
+<body>
+
+    <header>
+        <h1>HerSafe</h1>
+        <nav>
+           
+            <a href="C:\Users\gorir\OneDrive\Desktop\coding\java\womensafety2.html">Login</a>
+            
+     <a href="C:\Users\gorir\OneDrive\Desktop\coding\java\womensafety5.html">Emergency</a>
+     <a href="C:\Users\gorir\OneDrive\Desktop\coding\java\womensafety3.html">About Us</a>
+     <a href="file:///C:/Users/gorir/OneDrive/Desktop/coding/java/womensafety4.html">SDG's Revelance</a>
+
+        </nav>
+<p id="datetime"></p>
+
+<script>
+    function updateDateTime() {
+        const now = new Date();
+        document.getElementById("datetime").innerHTML =
+            now.toLocaleString(); // Shows readable date + time
+    }
+
+    setInterval(updateDateTime, 1000); // Update every 1 second
+
+	function sendSOS() {
+        alert("🚨 SOS ALERT SENT!\nYour location is being shared with your trusted contacts.");
+    }
+
+
+   
+
+</script>
+
+    </header>
+
+
+    <section class="hero" id="home">
+        <h2>HerSafe: Women’s Safety & Emergency Resource App</h2>
+        <p>Your safety companion with live location tracking, instant emergency alerts, and trusted contacts integration for quick help anytime, anywhere.</p>
+                            <button class="sos-btn" onclick="sendSOS()">🚨 <b>Emergency SOS</b></button>
+        
+
+    <section class="features" id="features">
+        <div class="feature-box">
+            <h3>&#128205 Live Location</h3>
+            <p>Share real-time location with trusted contacts and emergency services.</p>
+<button onclick="getLocation()">Share My Location</button>
+
+<p id="output"></p>
+
+<script>
+function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError);
+    } else {
+        document.getElementById("output").innerHTML =
+            "Geolocation is not supported by your browser.";
+    }
+}
+
+function showPosition(position) {
+    document.getElementById("output").innerHTML =
+        "Latitude: " + position.coords.latitude +
+        "<br>Longitude: " + position.coords.longitude +
+"<br>Your Location Was Shared With Helpline"; 
+}
+
+function showError(error) {
+    switch(error.code) {
+        case error.PERMISSION_DENIED:
+            alert("User denied location access.");
+            break;
+        case error.POSITION_UNAVAILABLE:
+            alert("Location information unavailable.");
+            break;
+        case error.TIMEOUT:
+            alert("The request timed out.");
+            break;
+        default:
+            alert("An unknown error occurred.");
+    }
+}
+</script>
+
+        </div>
+
+        <div class="feature-box">
+            <h3>&#128680 SOS Alerts</h3>
+            <p>Instant one-tap emergency alert with your location and profile details.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>&#128274 Safe Route Finder</h3>
+            <p>Get suggested safe routes based on crime-rate data and lighting conditions.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>&#128222 Emergency Contacts</h3>
+            <p>Quick-dial emergency contacts and auto-call features for critical moments.</p>
+        </div>
+    </section>
+
+   
+
+</body>
+</html>

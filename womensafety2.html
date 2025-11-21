@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HerSafe - Login / Signup</title>
+
+    <style> 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-image: linear-gradient(to top, rgba(255, 126, 179, 0.73), rgba(255, 177, 153, 0.93)), url('file:///C:/Users/gorir/OneDrive/Desktop/coding/java/WomanHersafe.jpg.jpeg');
+            color: #ffffff;
+        }
+
+        header {
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            position-anchor: initial;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            margin: 80px auto;
+            background: rgba(255,255,255,0.5);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .container h2 {
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 700;
+            color: rgb(255, 79, 123);
+            background: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .link-btn {
+            background: transparent;
+            border: none;
+            color: #fff;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+
+        .sos-btn {
+            margin-top: 25px;
+            background: red;
+            color: #fff;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>HerSafe</h1>
+        <nav>
+            <a href="C:\Users\gorir\OneDrive\Desktop\coding\java\womensafety.html"><big>Home</big></a>
+           
+        </nav>
+    </header>
+
+    <div class="container" id="loginBox">
+        <h2>Login</h2>
+
+        <input type="email" id="loginEmail" placeholder="Enter Email">
+        <input type="password" id="loginPassword" placeholder="Enter Password">
+
+        <button class="btn" onclick="loginUser()">Log In</button>
+        <button class="link-btn" onclick="forgotPassword()" style="color: red">Forgot Password?</button>
+        <button class="link-btn" onclick="openSignup()" style="color: red">Don't have an account? Sign Up</button>
+        <button class="btn sos-btn" onclick="bypassSOS()">SOS (Bypass Login)</button>
+    </div>
+
+    <div class="container" id="signupBox" style="display:none;">
+        <h2>Sign Up</h2>
+
+        <input type="text" id="signupName" placeholder="Full Name">
+        <input type="email" id="signupEmail" placeholder="Enter Email">
+        <input type="password" id="signupPassword" placeholder="Create Password">
+
+        <button class="btn" onclick="signupUser()">Create Account</button>
+        <button class="link-btn" onclick="openLogin()" style="color: red">Already have an account? Login</button>
+
+        <button class="btn sos-btn" onclick="bypassSOS()">SOS (Bypass Signup)</button>
+    </div>
+
+    <script>
+
+        function loginUser() {
+            let email = document.getElementById("loginEmail").value;
+            let password = document.getElementById("loginPassword").value;
+
+            // if else for empty fields
+            if (email === "" || password === "") {
+                alert("Please fill in all fields before logging in.");
+                return;
+            }
+
+            // demo login simulation to lead tum logo ko to home page
+            alert("Login successful!");
+            window.location.href = "womensafety.html";
+        }
+        // GUYS IDHAR PLEASE APNA JO PROJECT KA NAAM HAI (homepage ka filename) DALNA INSTEAD OF MicroProject.html
+
+
+        function signupUser() {
+            let name = document.getElementById("signupName").value;
+            let email = document.getElementById("signupEmail").value;
+            let password = document.getElementById("signupPassword").value;
+
+            // if else for empty fields
+            if (name === "" || email === "" || password === "") {
+                alert("Please fill in all fields before signing up.");
+                return;
+            }
+
+            // Demo signup simulation
+            alert("Signup successful! (Account not actually saved)");
+            window.location.href = "C:\Users\gorir\OneDrive\Desktop\coding\java\womensafety.html";
+        }
+        // GUYS IDHAR PLEASE APNA JO PROJECT KA NAAM HAI (homepage ka filename) DALNA INSTEAD OF MicroProject.html
+
+
+        // forgot password ka popup
+        function forgotPassword() {
+            let emailPrompt = prompt("Enter your email to reset password:");
+            
+            if (emailPrompt === "" || emailPrompt === null) {
+                alert("Email is required for password reset!");
+            } else {
+                alert("Reset link sent! (Demo only)");
+            }
+        }
+
+
+        // SOS wala button that bypasses the login in case of immediate acess needed
+        function bypassSOS() {
+            window.location.href = "womensafety.html";
+        }
+
+
+        // SWITCH: LOGIN -> SIGNUP
+        function openSignup() {
+            document.getElementById("loginBox").style.display = "none";
+            document.getElementById("signupBox").style.display = "block";
+        }
+
+        // SWITCH: SIGNUP -> LOGIN
+        function openLogin() {
+            document.getElementById("signupBox").style.display = "none";
+            document.getElementById("loginBox").style.display = "block";
+        }
+
+    </script>
+
+</body>
+</html>

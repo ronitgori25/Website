@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HerSafe - Emergency Help</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff7eb3, #ff758c, #ffb199);
+            color: #fff;
+        }
+
+        header {
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        header h1 {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: red;
+        }
+
+        .hero {
+            padding: 80px 50px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 45px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: auto;
+            margin-bottom: 40px;
+        }
+
+        .helpline-section {
+            padding: 60px 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .helpline-box {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 25px;
+            text-align: center;
+            border-radius: 18px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            transition: 0.3s;
+        }
+
+        .helpline-box:hover {
+            transform: translateY(-10px);
+        }
+
+        .helpline-box h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .helpline-box p {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background: rgba(255,255,255,0.1);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>HerSafe</h1>
+
+        <nav>
+            <a href="C:\Users\gorir\OneDrive\Desktop\coding\java\womensafety.html">Home</a>
+           
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>🚨 Emergency Assistance</h2>
+        <p>The below showcased numbers have been contacted regarding your emergency, please add your Guardian number to send an automated message.</p>
+    </section>
+
+    <section class="helpline-section">
+
+        <div class="helpline-box">
+            <h3>👮 Police Emergency</h3>
+            <p>100</p>
+        </div>
+
+        <div class="helpline-box">
+            <h3>👩‍🦰 Women’s Helpline</h3>
+            <p>1091</p>
+        </div>
+
+        <div class="helpline-box">
+            <h3>📞 Guardian</h3>
+            <h2>Add Emergency Contact</h2>
+
+
+<input type="tel" id="phone" placeholder="Phone Number">
+<br><br>
+<button onclick="addContact()">Add Contact</button>
+
+<h3>Saved Emergency Contacts:</h3>
+<ul id="contactList"></ul>
+
+<script>
+function addContact() {
+    
+    let phone = document.getElementById("phone").value;
+
+    if (phone === "") {
+        alert("Please enter phone number.");
+        return;
+    }
+
+    let list = document.getElementById("contactList");
+
+    let item = document.createElement("li");
+    item.textContent = phone;
+
+    list.appendChild(item);
+
+    // Clear inputs
+        document.getElementById("phone").value = "";
+}
+</script>
+
+        </div>
+
+        <div class="helpline-box">
+            <h3>🚑 Ambulance</h3>
+            <p>108</p>
+        </div>
+
+
+    </section>
+
+    <footer>
+        <p>© 2025 HerSafe | Emergency Support Services</p>
+    </footer>
+
+</body>
+</html>
